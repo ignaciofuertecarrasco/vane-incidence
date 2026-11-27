@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vane-incidence"
+version = "1.0.0"
+description = "Off-design inlet angle on a turbine vane: aerodynamics, heat transfer, metal temperature and surrogate extrapolation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["turboai @ git+https://github.com/ignaciofuertecarrasco/TurboAI", "numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["vane_incidence*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
