@@ -58,6 +58,15 @@ the design.
   at ±20° than inside the training range, and the predicted Mach number even goes slightly negative. Adding the two
   runs at ±20° to the training set reduces that error by a third to a half.
 
+![blade loading at every inlet angle from -20° to +20°, with a zoom on the leading edge](results/figures/loading_curves.png)
+
+The loading curve does change with incidence, but only on the front of the blade. Positive incidence brings the flow
+in more on the pressure side: it accelerates there at once to about Mach 0.15 and accelerates more slowly on the
+suction side. Negative incidence does the opposite, with an almost stagnant region just behind the leading edge on the
+pressure side. From about mid-chord back, the suction-side peak (Mach ~1.0), the rear diffusion and the trailing edge,
+where most of the loss is made, are the same at every angle. That is why the loss hardly moves while the loading, the
+stagnation point and the leading-edge heat transfer do.
+
 ![loading at ±15° with a zoom on the leading edge](results/figures/loading_extrapolation.png)
 
 So a small global number (the loss) extrapolates well, while a local quantity near the region that changes most (the

@@ -110,6 +110,62 @@ def loading_extrapolation(angles=(-15, 15)):
     plt.close(fig)
 
 
+def _angle_colours(angles):
+    """Design angle black; negative angles in blues and positive in reds, darker with the magnitude."""
+    from matplotlib.colors import BoundaryNorm, ListedColormap
+    top = max(abs(a) for a in angles)
+    cols = []
+    for a in angles:
+        if a == 0:
+            cols.append("#111111")
+        else:
+            cmap = plt.get_cmap("Blues" if a < 0 else "Reds")
+            cols.append(cmap(0.35 + 0.6 * abs(a) / top))
+    step = angles[1] - angles[0]
+    edges = [a - step / 2 for a in angles] + [angles[-1] + step / 2]
+    return cols, ListedColormap(cols), BoundaryNorm(edges, len(angles))
+
+
+def loading_curves():
+    """Blade loading at every inlet angle of the sweep: what changes and where."""
+    angles = sorted(AERO_ANGLES)
+    cols, cmap, norm = _angle_colours(angles)
+    fig, ax = plt.subplots(1, 2, figsize=(12.6, 4.9), gridspec_kw=dict(width_ratios=[1.45, 1]))
+    zoom = 0.2
+    for a, col in zip(angles, cols):
+        w = _wall(DATA / "aero" / f"a{a:+03d}")
+        xn = (w["x"] - w["x"].min()) / np.ptp(w["x"])
+        lw, z = (2.2, 5) if a == 0 else (1.3, 3)
+        for flag, ls in ((1, "-"), (0, "--")):
+            k = w["is_suction"] == flag
+            o = np.argsort(xn[k])
+            for x in ax:
+                x.plot(xn[k][o], w["Mis"][k][o], ls, c=col, lw=lw, zorder=z)
+    ax[0].axvspan(0, zoom, color="0.9", lw=0, zorder=0)
+    ax[0].text(zoom / 2, 1.13, "zoom →", ha="center", fontsize=8.5, color="0.35")
+    ax[0].annotate("rear half: the same curve\nat every angle",
+                   xy=(0.75, 0.97), xytext=(0.5, 0.58), fontsize=8.5, color="0.25",
+                   arrowprops=dict(arrowstyle="->", color="0.45", lw=0.9))
+    ax[0].plot([], [], "-", c="0.3", label="suction side")
+    ax[0].plot([], [], "--", c="0.3", label="pressure side")
+    ax[0].legend(frameon=False, loc="lower right", bbox_to_anchor=(0.86, 0.0), fontsize=9)
+    ax[0].set(xlim=(0, 1), ylim=(-0.02, 1.2), xlabel="x / c_ax", ylabel="isentropic Mach number",
+              title="Blade loading from -20° to +20° of incidence")
+    ax[1].set(xlim=(0, zoom), ylim=(-0.02, 0.55), xlabel="x / c_ax",
+              title="Leading edge: where the incidence acts")
+    ax[1].set_xticks([0, 0.05, 0.1, 0.15, 0.2])
+    for x in ax:
+        x.axhline(0, c="k", lw=0.5)
+        x.grid(alpha=0.3)
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+    cb = fig.colorbar(sm, ax=ax, fraction=0.025, pad=0.015, ticks=angles)
+    cb.set_label("inlet flow angle relative to design [deg]")
+    cb.ax.set_yticklabels([f"{a:+d}" if a else "0 (design)" for a in angles])
+    FIG.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIG / "loading_curves.png", dpi=170, bbox_inches="tight")
+    plt.close(fig)
+
+
 def thermal():
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.4))
     cmap = plt.get_cmap("coolwarm")
@@ -244,7 +300,7 @@ def animation(fps=2):
 
 if __name__ == "__main__":
     wanted = set(sys.argv[1:])
-    for fn in (aero_sweep, loading_extrapolation, thermal, metal, animation):
+    for fn in (aero_sweep, loading_curves, loading_extrapolation, thermal, metal, animation):
         if (not wanted and fn is not animation) or fn.__name__ in wanted:
             fn()
             print("done:", fn.__name__)
