@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <sub>Part of <a href="https://ignaciofuertecarrasco.github.io/cax-portfolio/"><b>One turbine vane, the whole CAX chain</b></a>: ten small open-source projects around one public turbine benchmark</sub><br>
-  <sub><a href="https://github.com/ignaciofuertecarrasco/TurboAI">CFD</a> · <a href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">viscous work</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">surrogates</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-shape-ml">shape ML</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-damage">damage</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent">agent</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-thermomech">CAD → FEA → CAM</a> · <a href="https://github.com/ignaciofuertecarrasco/cax-components">components</a> · <b>incidence</b> · <a href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">neural operator</a></sub>
+  <sub>Part of <a href="https://ignaciofuertecarrasco.github.io/cax-portfolio/"><b>One turbine vane, the whole CAX chain</b></a>: twelve small open-source projects around one public turbine benchmark</sub><br>
+  <sub><a href="https://github.com/ignaciofuertecarrasco/TurboAI">CFD</a> · <a href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">viscous work</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">surrogates</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-shape-ml">shape ML</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-damage">damage</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent">agent</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-thermomech">CAD → FEA → CAM</a> · <a href="https://github.com/ignaciofuertecarrasco/cax-components">components</a> · <b>incidence</b> · <a href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">neural operator</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-multifidelity">multi-fidelity</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent-eval">agent evaluation</a></sub>
 </p>
 <!-- header:end -->
 
@@ -49,8 +49,11 @@ the design.
 
 ![loss, stagnation point and loading error against the inlet angle](results/figures/aero_sweep.png)
 
-* Between -20° and +20° the loss coefficient changes from 4.82 % to 4.76 %, less than 0.07 points. The LS-89 has a
-  thick, round leading edge and is very tolerant to incidence.
+* Between -20° and +20° the loss coefficient changes from 4.82 % to 4.76 %, less than 0.07 points. That is of the
+  order of the iterative error of the loss in these runs (about 0.05 points, measured in
+  [TurboAI](https://github.com/ignaciofuertecarrasco/TurboAI) by continuing finished runs), so the conclusion is
+  that the loss is insensitive to incidence within the numerical uncertainty; the small trend should not be read
+  as a result. The LS-89 has a thick, round leading edge and is very tolerant to incidence.
 * The stagnation point moves 5.5 mm along the leading edge, from the pressure side at -20° to the suction side
   at +20°.
 * The GP trained on ±10° predicts the loss at ±20° within 0.003 points, inside its own 2σ band. Its prediction of the
@@ -150,6 +153,8 @@ vane-incidence/
 | 8 | [cax-components](https://github.com/ignaciofuertecarrasco/cax-components) | CFD, FEA and a differentiable surrogate as Tesseract components |
 | 9 | **vane-incidence** (this one) | What ±20° of off-design incidence does to loss, heat transfer and metal temperature |
 | 10 | [turboai-neural-operator](https://github.com/ignaciofuertecarrasco/turboai-neural-operator) | Can a neural operator learn the whole flow field from the blade geometry alone? |
+| 11 | [turboai-multifidelity](https://github.com/ignaciofuertecarrasco/turboai-multifidelity) | Many coarse-mesh runs and a few fine-mesh runs: how few fine runs are enough? |
+| 12 | [turboai-agent-eval](https://github.com/ignaciofuertecarrasco/turboai-agent-eval) | How well do small local LLMs use simulation tools, and what does a harness add? |
 
 Overview page: https://ignaciofuertecarrasco.github.io/cax-portfolio/
 
